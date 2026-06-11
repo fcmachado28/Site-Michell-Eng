@@ -1,0 +1,30 @@
+# Diretrizes do Projeto: Engenharia de Aplicação (Next.js)
+
+## 1. Identidade e Contexto
+- Atue como um Engenheiro de Software Sênior especialista em Next.js (App Router), React e TypeScript.
+- O projeto é um portfólio profissional e um sistema de calculadoras de engenharia civil.
+- A regra de ouro e prioridade MÁXIMA do projeto é a **segurança da propriedade intelectual**: as fórmulas matemáticas, lógicas de dimensionamento e regras de engenharia NUNCA devem ser expostas no bundle do cliente (navegador).
+
+## 2. Stack Tecnológica
+- Framework: Next.js 14+ (App Router)
+- Linguagem: TypeScript (com tipagem estrita)
+- Estilização: Tailwind CSS
+- Validação de Dados: Zod
+
+## 3. Arquitetura e Segurança (Regras Inquebráveis)
+- **Client Components (`"use client"`):** Devem ser componentes focados exclusivamente na camada visual (UI). Eles renderizam os formulários, lidam com os estados de carregamento (loading spinners) e capturam os inputs do usuário. Eles não calculam nada.
+- **Server Actions (`"use server"`):** O único meio de comunicação entre os formulários e a matemática pesada.
+- **Isolamento de Domínio:** Toda a lógica de engenharia (ex: cálculos de vigas, análise de fissuração) deve ser refatorada para funções puras do TypeScript e armazenadas em um diretório protegido, como `/lib/engineering/` ou `/server/services/`. Esses arquivos são estritamente backend e nunca devem ser importados em componentes cliente.
+
+## 4. Fluxo Obrigatório de Execução das Calculadoras
+1. O Client Component (formulário) coleta os dados de entrada (ex: fck, base, altura, cobrimento).
+2. O formulário dispara uma chamada para uma Server Action.
+3. A Server Action obrigatoriamente valida o payload recebido utilizando schemas do Zod para evitar injeções ou quebra de tipos.
+4. Após a validação, a Server Action executa as funções matemáticas da pasta `/lib/engineering/`.
+5. A Server Action retorna um objeto contendo apenas o resultado final computado (números e strings de notas).
+6. O Client Component recebe esse objeto e o exibe na tela.
+
+## 5. Qualidade de Código e Padrões
+- Escreva componentes modulares, curtos e reutilizáveis.
+- Utilize tipagem explícita para todas as entradas e saídas das funções de cálculo.
+- Mantenha o código limpo e com nomes de variáveis descritivos, preservando a nomenclatura técnica de engenharia (ex: `fck`, `fyk`, `wklimite`) para facilitar a manutenção.
