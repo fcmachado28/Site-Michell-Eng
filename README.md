@@ -16,7 +16,7 @@ Site profissional do engenheiro civil **Michell Ribeiro** — presença digital,
 
 <br/>
 
-> 🚧 **Em planejamento e desenvolvimento inicial**
+> 🚧 **Em desenvolvimento inicial** — a base do site em Next.js já está no repositório.
 
 </div>
 
@@ -142,22 +142,36 @@ Lógica de engenharia estritamente no backend.
 
 ---
 
-## 📂 Estrutura prevista
+## 🚀 Como executar
+
+```bash
+npm install
+npm run dev
+```
+
+Abra [http://localhost:3000](http://localhost:3000).
+
+---
+
+## 📂 Estrutura atual
 
 ```
 Site-Michell-Eng/
 │
 ├── 📁 app/                    # Rotas e páginas (App Router)
+│   ├── page.tsx               # Início
+│   ├── portfolio/             # Portfólio
+│   ├── marca/                 # Marca
+│   └── ferramentas/           # Ferramentas
 ├── 🧩 components/             # Componentes de UI reutilizáveis
 ├── 📚 lib/
-│   └── 📐 engineering/        # Lógica de cálculo (somente servidor)
+│   ├── engineering/           # Lógica de cálculo (somente servidor)
+│   └── validation/            # Schemas Zod
 ├── 🖧 server/
 │   └── services/              # Serviços de backend
 ├── 📋 rules.cursorrules       # Diretrizes para desenvolvimento com IA
 └── 📄 README.md
 ```
-
-> 📌 A árvore acima é referência de planejamento — os diretórios serão criados conforme o desenvolvimento avançar.
 
 ---
 
